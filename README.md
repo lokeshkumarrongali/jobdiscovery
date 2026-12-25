@@ -1,96 +1,41 @@
-# MERN Guidance Portal (Scaffold)
+# Job Discovery — Career Guidance Portal
 
-## Project Overview
+A full-stack career guidance portal with modules for onboarding, skills, role suggestions, roadmaps, job matching and a mentor interface. Several supporting documents still identify parts of the project as scaffolded.
 
-> Placeholder: A MERN-based guidance portal for blue/grey-collar and early-career users, guiding them from onboarding to skills, roles, roadmap, jobs, and an AI mentor.
+## Features
 
-## Features (Planned)
+- Guided onboarding and skill extraction UI
+- Role and roadmap views
+- Job matching, recommendation and dashboard routes
+- AI mentor/agent controller and helper modules
+- API contracts and system-flow documentation
 
-- Conversational onboarding (placeholder).
-- Skill extraction & profile builder (scaffolded).
-- Role recommendation engine (scaffolded).
-- Job-ready roadmap generator (scaffolded).
-- Job matching & opportunities (scaffolded).
-- Unified dashboard & progress overview.
-- Unified AI mentor (architecture only, no AI logic yet).
+## Technology
 
-## Architecture Diagram (Placeholder)
+React, Vite, React Router, Tailwind CSS, Axios; Node.js, Express, MongoDB/Mongoose, Helmet and Morgan.
 
-```text
-Frontend (React + Vite + Tailwind)
-  |-- Pages: Onboarding, Skills, Roles, Roadmap, Jobs, Dashboard
-  |-- Context: Onboarding, Skill, Role, Roadmap, Job, Dashboard, Mentor
-  |-- Services: API clients for each backend module
-  |-- Components: Reusable widgets per domain
+## Getting started
 
-Backend (Node.js + Express + MongoDB)
-  |-- Controllers: onboarding, skill, role, roadmap, jobs, dashboard, aiMentor
-  |-- Routes: /api/onboarding, /api/skill, /api/roles, /api/roadmap, /api/jobs, /api/dashboard, /api/ai
-  |-- Models: User, SkillProfile, RoleRecommendation, Roadmap, Job, SavedJob, etc.
-  |-- Utils: roleMatcher, roadmapBuilder, jobMatcher, dashboardAggregator, ai/*
-  |-- Middleware: auth, error handling, aiLogging
+```sh
+git clone https://github.com/lokeshkumarrongali/jobdiscovery.git
+cd jobdiscovery
+cd backend
+npm install
+cp .env.example .env
+# Configure your own MongoDB URI and other required variables
+npm run dev
 ```
 
-## Folder Structure (High Level)
+The backend template lists `MONGO_URI`, `PORT`, `OPENAI_API_KEY` and `JWT_SECRET`. Default backend port is 5000. In another terminal, from the root run `cd frontend`, `npm install`, then `npm run dev`. Configure the frontend API target using available project settings. Keep keys server-side.
 
-- `backend/`
-  - `controllers/`
-  - `routes/`
-  - `models/`
-  - `middleware/`
-  - `utils/`
-  - `types/`
-  - `docs/`
-- `frontend/`
-  - `src/pages/`
-  - `src/context/`
-  - `src/components/`
-  - `src/services/`
-  - `src/types/`
-  - `src/docs/`
+## Project structure
 
-## API Endpoints (Scaffold)
+- `backend/routes/`, `controllers/`, `models/` — API and data modules
+- `backend/utils/` — matching, roadmap and AI helpers
+- `frontend/src/pages/` — onboarding, skills, roles, roadmap, jobs and dashboard
+- `frontend/src/context/` and `services/` — state and APIs
+- `backend/docs/apiContracts.md`, `DEPLOYMENT_NOTES.md`, `ONE_PAGER.md` — design notes
 
-- Onboarding: `/api/onboarding/...`
-- Skills: `/api/skill/...`
-- Roles: `/api/roles/...`
-- Roadmap: `/api/roadmap/...`
-- Jobs: `/api/jobs/...`
-- Dashboard: `/api/dashboard/summary`
-- AI Mentor: `/api/ai/ask`, `/api/ai/function-call`, `/api/ai/context/:userId`
+## Notes
 
-See `backend/docs/apiContracts.md` for more details.
-
-## How to Run Locally (Placeholder)
-
-1. **Backend**
-   - `cd backend`
-   - `cp .env.example .env` and fill values.
-   - `npm install`
-   - `npm run dev`
-
-2. **Frontend**
-   - `cd frontend`
-   - `npm install`
-   - Set `VITE_API_BASE_URL=http://localhost:5000/api` in `.env.local` (optional).
-   - `npm run dev`
-
-## Deployment Steps (Placeholder)
-
-- Backend: deploy to Render/Railway using `npm run start`.
-- Frontend: deploy to Netlify/Vercel using `npm run build`.
-- Configure environment variables and CORS as described in `DEPLOYMENT_NOTES.md`.
-
-## Demo Video (Placeholder)
-
-- TODO: Link to demo video once recorded.
-
-## One-Page PDF Summary (Placeholder)
-
-- TODO: Export `ONE_PAGER.md` to PDF and link here.
-
-## Team Members (Placeholder)
-
-- TODO: List team members, roles, and contact details.
-
-# MERN Guidance Portal
+Prototype/scaffold: route groups are present, but integration, external AI availability, validation and deployment need independent testing. Do not assume production-grade matching or live job listings.
